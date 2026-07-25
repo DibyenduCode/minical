@@ -20,7 +20,7 @@ require_once TEMPLATES_DIR . '/layout/header.php';
     <?php endif; ?>
 
     <!-- Header Banner -->
-    <div class="flex items-center justify-between bg-white p-8 rounded-3xl border border-slate-200/90 shadow-sm">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 sm:p-8 rounded-3xl border border-slate-200/90 shadow-sm">
         <div>
             <div class="inline-flex items-center gap-2 px-3 py-1 bg-black text-white text-[10px] font-extrabold rounded-full uppercase tracking-wider mb-2">
                 Apps & Ecosystem
@@ -28,7 +28,7 @@ require_once TEMPLATES_DIR . '/layout/header.php';
             <h1 class="text-3xl font-extrabold text-slate-950 tracking-tight">Integrations</h1>
             <p class="text-slate-500 text-xs font-medium mt-1">Connect your calendars, video conferencing tools, and payment gateways.</p>
         </div>
-        <span class="text-xs font-bold text-slate-700 bg-slate-100 px-3.5 py-2 rounded-xl border border-slate-200">
+        <span class="text-xs font-bold text-slate-700 bg-slate-100 px-3.5 py-2 rounded-xl border border-slate-200 w-max">
             <?= $isGoogleConnected ? '2 Active Apps' : '0 Apps Connected' ?>
         </span>
     </div>

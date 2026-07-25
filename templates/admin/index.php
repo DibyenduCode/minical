@@ -13,7 +13,7 @@ require_once TEMPLATES_DIR . '/admin/layout/header.php';
     <?php endif; ?>
 
     <!-- Header Banner -->
-    <div class="bg-white p-8 rounded-3xl border border-slate-200/90 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200/90 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
             <div class="inline-flex items-center gap-2 px-3 py-1 bg-black text-white text-[10px] font-extrabold rounded-full uppercase tracking-wider mb-2">
                 Super Admin Control Panel

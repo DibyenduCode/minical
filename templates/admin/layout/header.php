@@ -11,11 +11,27 @@
         body { font-family: 'Plus Jakarta Sans', sans-serif; }
     </style>
 </head>
-<body class="bg-[#fafafa] text-slate-900 min-h-screen flex">
+<body class="bg-[#fafafa] text-slate-900 min-h-screen flex flex-col md:flex-row">
+    
+    <!-- Mobile Top Navigation Bar for Admin -->
+    <header class="md:hidden flex items-center justify-between p-4 bg-white border-b border-slate-200/80 sticky top-0 z-30">
+        <a href="<?= APP_URL ?>/admin" class="flex items-center gap-2">
+            <img src="<?= APP_URL ?>/public/logo.jpg" alt="DayCal Logo" class="w-8 h-8 rounded-lg shadow-sm object-cover">
+            <span class="font-extrabold text-base tracking-tight text-slate-950">DayCal</span>
+            <span class="text-[9px] bg-black text-white font-extrabold px-2 py-0.5 rounded-full uppercase tracking-wider">Admin</span>
+        </a>
+        <button id="admin-hamburger-btn" class="p-2 text-slate-700 hover:bg-slate-100 rounded-lg focus:outline-none" aria-label="Toggle mobile sidebar">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+    </header>
+
+    <!-- Mobile Sidebar Backdrop Overlay -->
+    <div id="admin-sidebar-overlay" class="fixed inset-0 bg-black/40 z-40 hidden md:hidden transition-opacity duration-300 opacity-0"></div>
+
     <!-- Dedicated Super Admin Sidebar Navigation -->
-    <aside class="w-64 bg-white border-r border-slate-200/90 flex flex-col flex-shrink-0 min-h-screen">
+    <aside id="admin-app-sidebar" class="fixed inset-y-0 left-0 w-64 bg-white border-r border-slate-200/90 flex flex-col z-50 transform -translate-x-full transition-transform duration-300 ease-in-out md:relative md:translate-x-0 min-h-screen flex-shrink-0">
         <!-- Logo & Admin Badge -->
-        <div class="p-6 border-b border-slate-100 flex items-center gap-3">
+        <div class="p-6 border-b border-slate-100 flex items-center justify-between">
             <a href="<?= APP_URL ?>/admin" class="flex items-center gap-2.5">
                 <img src="<?= APP_URL ?>/public/logo.jpg" alt="DayCal Logo" class="w-9 h-9 rounded-xl shadow-sm object-cover">
                 <div>
@@ -23,10 +39,15 @@
                     <span class="block text-[10px] bg-black text-white font-extrabold px-2 py-0.5 rounded-full uppercase tracking-wider w-fit mt-0.5">Super Admin</span>
                 </div>
             </a>
+
+            <!-- Mobile Close Button (✕) -->
+            <button id="admin-close-sidebar-btn" class="md:hidden p-1.5 text-slate-400 hover:text-slate-600 rounded-lg" aria-label="Close sidebar">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
         </div>
 
         <!-- Super Admin Only Navigation Options -->
-        <nav class="flex-1 p-4 space-y-1.5">
+        <nav class="flex-1 p-4 space-y-1.5 overflow-y-auto">
             <a href="<?= APP_URL ?>/admin" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-semibold text-sm transition-all <?= ($adminTab ?? '') === 'overview' ? 'bg-black text-white font-bold shadow-sm' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-950' ?>">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
                 Platform Overview
@@ -81,4 +102,4 @@
     </aside>
 
     <!-- Main Content Area -->
-    <main class="flex-1 overflow-y-auto p-8 bg-[#fafafa]">
+    <main class="flex-1 overflow-y-auto p-4 md:p-8 bg-[#fafafa]">

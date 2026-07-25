@@ -14,7 +14,7 @@
     <div class="w-full max-w-5xl bg-white border border-slate-200/90 rounded-3xl shadow-xl shadow-slate-200/50 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
         
         <!-- Host & Event Sidebar Info -->
-        <div class="lg:col-span-5 bg-slate-50/60 border-b lg:border-b-0 lg:border-r border-slate-200 p-8 space-y-6">
+        <div class="lg:col-span-5 bg-slate-50/60 border-b lg:border-b-0 lg:border-r border-slate-200 p-6 sm:p-8 space-y-6">
             <div class="flex items-center gap-4">
                 <div class="w-14 h-14 bg-black text-white rounded-2xl flex items-center justify-center text-xl font-bold shadow-sm overflow-hidden border border-slate-200">
                     <?php if (!empty($profile['avatar'])): ?>
@@ -83,7 +83,7 @@
         </div>
 
         <!-- Date & Slot Picker / Booking Form -->
-        <div class="lg:col-span-7 p-8 flex flex-col justify-between">
+        <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
             <div id="step-schedule">
                 <h3 class="text-lg font-bold text-slate-950 mb-4">Select Date & Time</h3>
                 

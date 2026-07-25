@@ -17,3 +17,7 @@ php.ini
 config/config.php
 config/database.php
 
+# Scratch / Temporary
+scratch/
+
+

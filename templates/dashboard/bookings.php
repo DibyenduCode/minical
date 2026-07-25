@@ -116,43 +116,45 @@ require_once TEMPLATES_DIR . '/layout/header.php';
                                         <?= ucfirst(str_replace('_', ' ', $b['status'])) ?>
                                     </span>
                                 </td>
-                                <td class="px-6 py-4 text-right space-x-2">
-                                    <?php if ($b['status'] !== 'cancelled' && $b['status'] !== 'completed' && !empty($b['meeting_link'])): ?>
-                                        <a href="<?= htmlspecialchars($b['meeting_link']) ?>" target="_blank"
-                                           class="inline-flex items-center gap-1 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 px-3 py-1.5 rounded-xl shadow-sm transition-all">
-                                            <span>📹 Join Meet</span>
-                                        </a>
-                                    <?php endif; ?>
+                                <td class="px-6 py-4 text-right">
+                                    <div class="flex flex-wrap items-center justify-end gap-2">
+                                        <?php if ($b['status'] !== 'cancelled' && $b['status'] !== 'completed' && !empty($b['meeting_link'])): ?>
+                                            <a href="<?= htmlspecialchars($b['meeting_link']) ?>" target="_blank"
+                                               class="inline-flex items-center gap-1 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 px-3 py-1.5 rounded-xl shadow-sm transition-all">
+                                                <span>📹 Join Meet</span>
+                                            </a>
+                                        <?php endif; ?>
 
-                                    <?php if ($b['status'] === 'awaiting_payment'): ?>
-                                        <form id="confirm-payment-form-<?= $b['id'] ?>" method="POST" action="<?= APP_URL ?>/dashboard/confirm-payment" class="inline-block">
-                                            <input type="hidden" name="csrf_token" value="<?= $csrf_token ?>">
-                                            <input type="hidden" name="booking_id" value="<?= $b['id'] ?>">
-                                            <button type="button" onclick="confirmPaymentAction(<?= $b['id'] ?>)" class="text-xs text-indigo-700 hover:text-indigo-800 font-bold px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 rounded-lg transition-colors border border-indigo-200/60">
-                                                Confirm Payment
-                                            </button>
-                                        </form>
-                                    <?php endif; ?>
+                                        <?php if ($b['status'] === 'awaiting_payment'): ?>
+                                            <form id="confirm-payment-form-<?= $b['id'] ?>" method="POST" action="<?= APP_URL ?>/dashboard/confirm-payment" class="inline-block">
+                                                <input type="hidden" name="csrf_token" value="<?= $csrf_token ?>">
+                                                <input type="hidden" name="booking_id" value="<?= $b['id'] ?>">
+                                                <button type="button" onclick="confirmPaymentAction(<?= $b['id'] ?>)" class="text-xs text-indigo-700 hover:text-indigo-800 font-bold px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 rounded-lg transition-colors border border-indigo-200/60">
+                                                    Confirm Payment
+                                                </button>
+                                            </form>
+                                        <?php endif; ?>
 
-                                    <?php if ($b['status'] === 'confirmed' || $b['status'] === 'pending' || $b['status'] === 'paid'): ?>
-                                        <form id="complete-form-<?= $b['id'] ?>" method="POST" action="<?= APP_URL ?>/dashboard/complete" class="inline-block">
-                                            <input type="hidden" name="csrf_token" value="<?= $csrf_token ?>">
-                                            <input type="hidden" name="booking_id" value="<?= $b['id'] ?>">
-                                            <button type="button" onclick="confirmComplete(<?= $b['id'] ?>)" class="text-xs text-emerald-700 hover:text-emerald-800 font-semibold px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 rounded-lg transition-colors border border-emerald-200/60">
-                                                Complete
-                                            </button>
-                                        </form>
-                                    <?php endif; ?>
+                                        <?php if ($b['status'] === 'confirmed' || $b['status'] === 'pending' || $b['status'] === 'paid'): ?>
+                                            <form id="complete-form-<?= $b['id'] ?>" method="POST" action="<?= APP_URL ?>/dashboard/complete" class="inline-block">
+                                                <input type="hidden" name="csrf_token" value="<?= $csrf_token ?>">
+                                                <input type="hidden" name="booking_id" value="<?= $b['id'] ?>">
+                                                <button type="button" onclick="confirmComplete(<?= $b['id'] ?>)" class="text-xs text-emerald-700 hover:text-emerald-800 font-semibold px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 rounded-lg transition-colors border border-emerald-200/60">
+                                                    Complete
+                                                </button>
+                                            </form>
+                                        <?php endif; ?>
 
-                                    <?php if ($b['status'] !== 'cancelled' && $b['status'] !== 'completed'): ?>
-                                        <form id="cancel-form-<?= $b['id'] ?>" method="POST" action="<?= APP_URL ?>/dashboard/cancel" class="inline-block">
-                                            <input type="hidden" name="csrf_token" value="<?= $csrf_token ?>">
-                                            <input type="hidden" name="booking_id" value="<?= $b['id'] ?>">
-                                            <button type="button" onclick="confirmCancel(<?= $b['id'] ?>)" class="text-xs text-red-600 hover:text-red-700 font-semibold px-3 py-1.5 bg-red-50 hover:bg-red-100 rounded-lg transition-colors border border-red-200/60">
-                                                Cancel
-                                            </button>
-                                        </form>
-                                    <?php endif; ?>
+                                        <?php if ($b['status'] !== 'cancelled' && $b['status'] !== 'completed'): ?>
+                                            <form id="cancel-form-<?= $b['id'] ?>" method="POST" action="<?= APP_URL ?>/dashboard/cancel" class="inline-block">
+                                                <input type="hidden" name="csrf_token" value="<?= $csrf_token ?>">
+                                                <input type="hidden" name="booking_id" value="<?= $b['id'] ?>">
+                                                <button type="button" onclick="confirmCancel(<?= $b['id'] ?>)" class="text-xs text-red-600 hover:text-red-700 font-semibold px-3 py-1.5 bg-red-50 hover:bg-red-100 rounded-lg transition-colors border border-red-200/60">
+                                                    Cancel
+                                                </button>
+                                            </form>
+                                        <?php endif; ?>
+                                    </div>
                                 </td>
                             </tr>
                             

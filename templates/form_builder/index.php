@@ -19,7 +19,7 @@ require_once TEMPLATES_DIR . '/layout/header.php';
         </div>
     <?php endif; ?>
 
-    <div class="bg-white p-8 rounded-3xl border border-slate-200/90 shadow-sm space-y-6">
+    <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200/90 shadow-sm space-y-6">
         <div>
             <h1 class="text-2xl font-extrabold text-slate-950 tracking-tight">Custom Booking Form Questions</h1>
             <p class="text-slate-500 text-xs font-medium mt-1">Create custom questions for specific consultation services (Personal Counselling, Family Counselling, Child Counselling) or all services.</p>
@@ -78,13 +78,13 @@ require_once TEMPLATES_DIR . '/layout/header.php';
                 </div>
             </div>
 
-            <div class="flex items-center justify-between pt-2">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-2">
                 <label class="flex items-center gap-3 cursor-pointer">
                     <input type="checkbox" name="is_required" value="1" class="w-5 h-5 accent-black rounded">
                     <span class="text-xs font-bold text-slate-800">Mandatory Question (Required to complete booking)</span>
                 </label>
 
-                <button type="submit" class="px-6 py-3 bg-black hover:bg-slate-800 text-white font-bold text-sm rounded-xl shadow-md transition-all">
+                <button type="submit" class="w-full sm:w-auto px-6 py-3 bg-black hover:bg-slate-800 text-white font-bold text-sm rounded-xl shadow-md transition-all">
                     Add Form Question
                 </button>
             </div>

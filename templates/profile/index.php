@@ -20,7 +20,7 @@ require_once TEMPLATES_DIR . '/layout/header.php';
     <?php endif; ?>
 
     <!-- Profile & Branding Settings Section -->
-    <div class="bg-white border border-slate-200/90 rounded-3xl p-8 space-y-6 shadow-sm">
+    <div class="bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm">
         <div>
             <h1 class="text-2xl font-extrabold text-slate-950 tracking-tight">Profile & Branding Settings</h1>
             <p class="text-slate-500 text-xs font-medium mt-1">Manage your account details, company brand, logo, and custom domain.</p>

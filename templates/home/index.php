@@ -15,15 +15,15 @@
         }
     </style>
 </head>
-<body class="bg-[#fafafa] text-slate-900 min-h-screen flex flex-col selection:bg-black selection:text-white">
+<body class="bg-[#fafafa] text-slate-900 min-h-screen flex flex-col selection:bg-black selection:text-white overflow-x-hidden">
 
     <!-- Header Navigation Bar -->
     <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
-        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-            <div class="flex items-center gap-10">
-                <a href="<?= APP_URL ?>" class="flex items-center gap-2.5 group">
-                    <img src="<?= APP_URL ?>/public/logo.jpg" alt="DayCal Logo" class="w-9 h-9 rounded-xl shadow-sm object-cover group-hover:scale-105 transition-transform">
-                    <span class="font-extrabold text-xl tracking-tight text-slate-900">DayCal</span>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3 md:gap-10">
+                <a href="<?= APP_URL ?>" class="flex items-center gap-2 group">
+                    <img src="<?= APP_URL ?>/public/logo.jpg" alt="DayCal Logo" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl shadow-sm object-cover group-hover:scale-105 transition-transform">
+                    <span class="font-extrabold text-lg sm:text-xl tracking-tight text-slate-900">DayCal</span>
                 </a>
 
                 <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600">
@@ -35,29 +35,46 @@
             </div>
 
             <!-- Right Controls: Language Switcher & Buttons -->
-            <div class="flex items-center gap-3">
-                <div class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200 text-xs font-semibold">
-                    <button type="button" id="btn-lang-en" onclick="setLanguage('en')" class="px-2.5 py-1.2 rounded-lg transition-all text-slate-600">
-                        🇬🇧 EN
+            <div class="flex items-center gap-1.5 sm:gap-3">
+                <div class="flex items-center bg-slate-100 p-0.5 sm:p-1 rounded-xl border border-slate-200 text-[11px] sm:text-xs font-semibold">
+                    <button type="button" id="btn-lang-en" onclick="setLanguage('en')" class="px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg transition-all text-slate-600">
+                        ENG
                     </button>
-                    <button type="button" id="btn-lang-bn" onclick="setLanguage('bn')" class="px-2.5 py-1.2 rounded-lg transition-all text-slate-600">
-                        🇧🇩 বাংলা
+                    <button type="button" id="btn-lang-bn" onclick="setLanguage('bn')" class="px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg transition-all text-slate-600">
+                        BN
                     </button>
                 </div>
 
-                <a href="<?= APP_URL ?>/login" class="hidden sm:inline-block px-4 py-2.5 text-slate-700 hover:text-black text-sm font-semibold transition-colors" data-i18n="btn_login">
+                <a href="<?= APP_URL ?>/login" class="hidden sm:inline-block px-3 sm:px-4 py-2.5 text-slate-700 hover:text-black text-xs sm:text-sm font-semibold transition-colors" data-i18n="btn_login">
                     Sign in
                 </a>
-                <a href="<?= APP_URL ?>/register" class="px-5 py-2.5 bg-black hover:bg-slate-800 text-white text-sm font-semibold rounded-xl shadow-sm transition-all transform hover:-translate-y-0.5" data-i18n="btn_register">
+                <a href="<?= APP_URL ?>/register" class="px-3 sm:px-5 py-2 sm:py-2.5 bg-black hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-sm transition-all transform hover:-translate-y-0.5" data-i18n="btn_register">
                     Get started
                 </a>
+
+                <!-- Mobile Navigation Toggle Button -->
+                <button type="button" id="home-mobile-menu-btn" onclick="toggleHomeMobileMenu()" class="md:hidden p-1.5 text-slate-700 hover:bg-slate-100 rounded-lg focus:outline-none" aria-label="Toggle mobile menu">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu Dropdown -->
+        <div id="home-mobile-menu" class="hidden md:hidden border-t border-slate-100 bg-white px-6 py-4 space-y-3">
+            <a href="#how-it-works" onclick="closeHomeMobileMenu()" class="block py-2 text-sm font-semibold text-slate-700 hover:text-black" data-i18n="nav_how_it_works">How it works</a>
+            <a href="#features" onclick="closeHomeMobileMenu()" class="block py-2 text-sm font-semibold text-slate-700 hover:text-black" data-i18n="nav_features">Features</a>
+            <a href="#pricing" onclick="closeHomeMobileMenu()" class="block py-2 text-sm font-semibold text-slate-700 hover:text-black" data-i18n="nav_pricing">Pricing</a>
+            <a href="#faq" onclick="closeHomeMobileMenu()" class="block py-2 text-sm font-semibold text-slate-700 hover:text-black" data-i18n="nav_faq">FAQ</a>
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+                <a href="<?= APP_URL ?>/login" class="text-sm font-semibold text-slate-700 hover:text-black" data-i18n="btn_login">Sign in</a>
+                <a href="<?= APP_URL ?>/register" class="px-4 py-2 bg-black text-white text-xs font-bold rounded-xl" data-i18n="btn_register">Get started</a>
             </div>
         </div>
     </header>
 
     <!-- Hero Section -->
-    <section class="py-16 lg:py-24 bg-grid-pattern relative">
-        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+    <section class="py-12 sm:py-16 lg:py-24 bg-grid-pattern relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             
             <!-- Hero Text Left -->
             <div class="lg:col-span-6 space-y-6">
@@ -66,47 +83,47 @@
                     <span data-i18n="hero_badge">Introducing DayCal 1.0</span>
                 </div>
 
-                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-950 tracking-tight leading-[1.15]" data-i18n="hero_heading">
+                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-950 tracking-tight leading-[1.15]" data-i18n="hero_heading">
                     The better way to schedule your meetings
                 </h1>
 
-                <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-xl" data-i18n="hero_subheading">
+                <p class="text-slate-600 text-sm sm:text-lg leading-relaxed max-w-xl" data-i18n="hero_subheading">
                     DayCal simplifies appointment scheduling. Share your custom booking link, sync calendars, collect payments, and automate form questions seamlessly.
                 </p>
 
                 <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
-                    <a href="<?= APP_URL ?>/register" class="px-7 py-3.5 bg-black hover:bg-slate-800 text-white font-semibold text-base rounded-xl shadow-md transition-all text-center" data-i18n="hero_cta_primary">
+                    <a href="<?= APP_URL ?>/register" class="px-6 sm:px-7 py-3 sm:py-3.5 bg-black hover:bg-slate-800 text-white font-semibold text-sm sm:text-base rounded-xl shadow-md transition-all text-center" data-i18n="hero_cta_primary">
                         Get started for free
                     </a>
-                    <a href="<?= APP_URL ?>/u/admin" target="_blank" class="px-7 py-3.5 bg-white hover:bg-slate-50 text-slate-800 font-semibold text-base rounded-xl border border-slate-300 shadow-sm transition-all text-center" data-i18n="hero_cta_demo">
+                    <a href="<?= APP_URL ?>/u/admin" target="_blank" class="px-6 sm:px-7 py-3 sm:py-3.5 bg-white hover:bg-slate-50 text-slate-800 font-semibold text-sm sm:text-base rounded-xl border border-slate-300 shadow-sm transition-all text-center" data-i18n="hero_cta_demo">
                         View live booking page
                     </a>
                 </div>
 
                 <!-- Rating / Social Proof Bar -->
-                <div class="pt-6 border-t border-slate-200/80 flex flex-wrap items-center gap-6 text-xs text-slate-500 font-medium">
+                <div class="pt-6 border-t border-slate-200/80 flex flex-wrap items-center gap-3 sm:gap-6 text-xs text-slate-500 font-medium">
                     <div class="flex items-center gap-1 text-amber-500">
                         ★★★★★ <span class="text-slate-700 font-semibold ml-1">4.9/5</span>
                     </div>
                     <span>•</span>
                     <span data-i18n="social_proof_1">Free forever for individuals</span>
-                    <span>•</span>
+                    <span class="hidden sm:inline">•</span>
                     <span data-i18n="social_proof_2">No credit card required</span>
                 </div>
             </div>
 
             <!-- Hero Interactive Preview Card Right -->
             <div class="lg:col-span-6">
-                <div class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-200/60 relative">
-                    <div class="flex items-center justify-between border-b border-slate-100 pb-6 mb-6">
-                        <div class="flex items-center gap-4">
-                            <div class="w-12 h-12 bg-black text-white font-bold rounded-2xl flex items-center justify-center text-lg">AU</div>
+                <div class="bg-white border border-slate-200 rounded-3xl p-5 sm:p-8 shadow-xl shadow-slate-200/60 relative">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-5 mb-5">
+                        <div class="flex items-center gap-3 sm:gap-4">
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 bg-black text-white font-bold rounded-2xl flex items-center justify-center text-base sm:text-lg">AU</div>
                             <div>
-                                <h3 class="font-bold text-slate-900 text-base">Admin User</h3>
+                                <h3 class="font-bold text-slate-900 text-sm sm:text-base">Admin User</h3>
                                 <p class="text-xs text-slate-500">/u/admin</p>
                             </div>
                         </div>
-                        <span class="text-xs font-semibold px-3 py-1 bg-emerald-50 text-emerald-700 border border-emerald-200/80 rounded-full" data-i18n="badge_active">
+                        <span class="text-xs font-semibold px-2.5 sm:px-3 py-1 bg-emerald-50 text-emerald-700 border border-emerald-200/80 rounded-full" data-i18n="badge_active">
                             ● Active
                         </span>
                     </div>
@@ -115,7 +132,7 @@
                         <div class="p-4 bg-slate-50 border border-slate-200/80 rounded-2xl space-y-1">
                             <h4 class="font-bold text-slate-900 text-sm" data-i18n="preview_event_title">30 Minute Strategy Session</h4>
                             <p class="text-xs text-slate-500" data-i18n="preview_event_desc">Select a date and available time slot to schedule our meeting.</p>
-                            <div class="pt-2 flex items-center gap-4 text-xs font-semibold text-slate-600">
+                            <div class="pt-2 flex flex-wrap items-center gap-3 text-xs font-semibold text-slate-600">
                                 <span>⏱ 30 Mins</span>
                                 <span>🌐 Google Meet</span>
                                 <span>💳 Free</span>
@@ -125,10 +142,10 @@
                         <!-- Mini Slot Picker -->
                         <div class="pt-2 space-y-2">
                             <p class="text-xs font-bold uppercase tracking-wider text-slate-400" data-i18n="preview_available_slots">Available Slots (Mon, Oct 24)</p>
-                            <div class="grid grid-cols-3 gap-2">
-                                <button type="button" class="py-2.5 px-3 bg-black text-white text-xs font-semibold rounded-xl text-center shadow-sm">09:00 AM</button>
-                                <button type="button" class="py-2.5 px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl text-center transition-colors">11:30 AM</button>
-                                <button type="button" class="py-2.5 px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl text-center transition-colors">02:00 PM</button>
+                            <div class="grid grid-cols-3 gap-1.5 sm:gap-2">
+                                <button type="button" class="py-2.5 px-1.5 sm:px-3 bg-black text-white text-[11px] sm:text-xs font-semibold rounded-xl text-center shadow-sm">09:00 AM</button>
+                                <button type="button" class="py-2.5 px-1.5 sm:px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] sm:text-xs font-semibold rounded-xl text-center transition-colors">11:30 AM</button>
+                                <button type="button" class="py-2.5 px-1.5 sm:px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] sm:text-xs font-semibold rounded-xl text-center transition-colors">02:00 PM</button>
                             </div>
                         </div>
                     </div>
@@ -501,11 +518,11 @@
             const btnBn = document.getElementById('btn-lang-bn');
 
             if (lang === 'en') {
-                btnEn.className = 'px-2.5 py-1.2 rounded-lg bg-black text-white font-bold shadow-sm transition-all';
-                btnBn.className = 'px-2.5 py-1.2 rounded-lg text-slate-600 hover:text-black transition-all';
+                btnEn.className = 'px-2.5 py-1.5 rounded-lg bg-black text-white font-bold shadow-sm transition-all';
+                btnBn.className = 'px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-black transition-all';
             } else {
-                btnBn.className = 'px-2.5 py-1.2 rounded-lg bg-black text-white font-bold shadow-sm transition-all';
-                btnEn.className = 'px-2.5 py-1.2 rounded-lg text-slate-600 hover:text-black transition-all';
+                btnBn.className = 'px-2.5 py-1.5 rounded-lg bg-black text-white font-bold shadow-sm transition-all';
+                btnEn.className = 'px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-black transition-all';
             }
 
             document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -514,6 +531,20 @@
                     el.innerText = i18n[lang][key];
                 }
             });
+        }
+
+        function toggleHomeMobileMenu() {
+            const menu = document.getElementById('home-mobile-menu');
+            if (menu) {
+                menu.classList.toggle('hidden');
+            }
+        }
+
+        function closeHomeMobileMenu() {
+            const menu = document.getElementById('home-mobile-menu');
+            if (menu) {
+                menu.classList.add('hidden');
+            }
         }
 
         const urlParams = new URLSearchParams(window.location.search);

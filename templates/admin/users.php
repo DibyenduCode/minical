@@ -21,12 +21,12 @@ require_once TEMPLATES_DIR . '/admin/layout/header.php';
 
     <!-- User Management Section -->
     <div class="bg-white border border-slate-200/90 rounded-3xl p-6 space-y-6 shadow-sm">
-        <div class="flex items-center justify-between">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
                 <h1 class="text-2xl font-extrabold text-slate-950 tracking-tight">Registered Platform Users</h1>
                 <p class="text-slate-500 text-xs font-medium mt-1">Manage user accounts, custom white-label domains, and administrative permissions.</p>
             </div>
-            <span class="text-xs text-slate-500 font-bold bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200"><?= $totalUsers ?> Accounts Found</span>
+            <span class="text-xs text-slate-500 font-bold bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200 w-max"><?= $totalUsers ?> Accounts Found</span>
         </div>
 
         <!-- Filters & Search Form -->
@@ -116,26 +116,28 @@ require_once TEMPLATES_DIR . '/admin/layout/header.php';
                                     <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-500 border border-slate-200">Unlimited (SA)</span>
                                 <?php endif; ?>
                             </td>
-                            <td class="px-6 py-4 flex items-center justify-end gap-2">
-                                <?php if ((int)$u['id'] !== (int)$admin['id']): ?>
-                                    <form method="POST" action="<?= APP_URL ?>/admin/users/<?= $u['id'] ?>/toggle" class="inline-block">
-                                        <button type="submit" class="text-xs font-semibold px-3 py-1.5 rounded-lg border transition-colors <?= $u['status'] === 'active' ? 'bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-100' : 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100' ?>">
-                                            <?= $u['status'] === 'active' ? 'Disable' : 'Enable' ?>
-                                        </button>
-                                    </form>
+                            <td class="px-6 py-4 text-right">
+                                <div class="flex flex-wrap items-center justify-end gap-2">
+                                    <?php if ((int)$u['id'] !== (int)$admin['id']): ?>
+                                        <form method="POST" action="<?= APP_URL ?>/admin/users/<?= $u['id'] ?>/toggle" class="inline-block">
+                                            <button type="submit" class="text-xs font-semibold px-3 py-1.5 rounded-lg border transition-colors <?= $u['status'] === 'active' ? 'bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-100' : 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100' ?>">
+                                                <?= $u['status'] === 'active' ? 'Disable' : 'Enable' ?>
+                                            </button>
+                                        </form>
 
-                                    <button type="button" onclick="openChangePasswordModal(<?= $u['id'] ?>)" class="text-xs text-indigo-600 hover:text-indigo-700 font-semibold px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 rounded-lg transition-colors border border-indigo-200/60">
-                                        Password
-                                    </button>
-
-                                    <form id="delete-user-form-<?= $u['id'] ?>" method="POST" action="<?= APP_URL ?>/admin/users/<?= $u['id'] ?>/delete" class="inline-block">
-                                        <button type="button" onclick="confirmDeleteUser(<?= $u['id'] ?>)" class="text-xs text-red-600 hover:text-red-700 font-semibold px-3 py-1.5 bg-red-50 hover:bg-red-100 rounded-lg transition-colors border border-red-200/60">
-                                            Delete
+                                        <button type="button" onclick="openChangePasswordModal(<?= $u['id'] ?>)" class="text-xs text-indigo-600 hover:text-indigo-700 font-semibold px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 rounded-lg transition-colors border border-indigo-200/60">
+                                            Password
                                         </button>
-                                    </form>
-                                <?php else: ?>
-                                    <span class="text-xs text-slate-400 font-semibold italic">Super Admin</span>
-                                <?php endif; ?>
+
+                                        <form id="delete-user-form-<?= $u['id'] ?>" method="POST" action="<?= APP_URL ?>/admin/users/<?= $u['id'] ?>/delete" class="inline-block">
+                                            <button type="button" onclick="confirmDeleteUser(<?= $u['id'] ?>)" class="text-xs text-red-600 hover:text-red-700 font-semibold px-3 py-1.5 bg-red-50 hover:bg-red-100 rounded-lg transition-colors border border-red-200/60">
+                                                Delete
+                                            </button>
+                                        </form>
+                                    <?php else: ?>
+                                        <span class="text-xs text-slate-400 font-semibold italic">Super Admin</span>
+                                    <?php endif; ?>
+                                </div>
                             </td>
                         </tr>
                     <?php endforeach; ?>

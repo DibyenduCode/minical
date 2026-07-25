@@ -132,13 +132,15 @@ require_once TEMPLATES_DIR . '/layout/header.php';
                                 <td class="px-6 py-4 text-xs font-semibold text-slate-500 font-sans">
                                     <?= !empty($pc['expires_at']) ? date('F j, Y', strtotime($pc['expires_at'])) : 'Never' ?>
                                 </td>
-                                <td class="px-6 py-4 flex items-center justify-end">
-                                    <form id="delete-promo-form-<?= $pc['id'] ?>" method="POST" action="<?= APP_URL ?>/promo-codes/delete/<?= $pc['id'] ?>" class="inline-block">
-                                        <input type="hidden" name="csrf_token" value="<?= $csrf_token ?>">
-                                        <button type="button" onclick="confirmDeletePromo(<?= $pc['id'] ?>)" class="text-xs text-red-600 hover:text-red-700 font-bold px-3 py-1.5 bg-red-50 hover:bg-red-100 rounded-lg transition-colors border border-red-200/60 font-sans">
-                                            Delete
-                                        </button>
-                                    </form>
+                                <td class="px-6 py-4 text-right">
+                                    <div class="flex items-center justify-end">
+                                        <form id="delete-promo-form-<?= $pc['id'] ?>" method="POST" action="<?= APP_URL ?>/promo-codes/delete/<?= $pc['id'] ?>" class="inline-block">
+                                            <input type="hidden" name="csrf_token" value="<?= $csrf_token ?>">
+                                            <button type="button" onclick="confirmDeletePromo(<?= $pc['id'] ?>)" class="text-xs text-red-600 hover:text-red-700 font-bold px-3 py-1.5 bg-red-50 hover:bg-red-100 rounded-lg transition-colors border border-red-200/60 font-sans">
+                                                Delete
+                                            </button>
+                                        </form>
+                                    </div>
                                 </td>
                             </tr>
                         <?php endforeach; ?>
